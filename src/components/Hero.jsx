@@ -3,16 +3,31 @@ import { Play, ChevronDown } from 'lucide-react';
 
 export default function Hero() {
   const [videoOpen, setVideoOpen] = useState(false);
+  
+  // You can replace this URL with your actual video file path (e.g., /videos/hero-bg.mp4)
+  const videoSource = "https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-living-room-interior-design-2200-large.mp4";
 
   return (
     <section id="home" className="relative w-full h-screen min-h-[600px] overflow-hidden">
-      {/* Background Image (using Unsplash for Goa beach/coastal scene) */}
+      {/* Background Media */}
       <div className="absolute inset-0">
-        <img
-          src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1920&q=80"
-          alt="Luxury home in Goa"
+        {/* Video Backdrop */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
           className="w-full h-full object-cover"
-        />
+          poster="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1920&q=80"
+        >
+          <source src={videoSource} type="video/mp4" />
+          {/* Fallback Image */}
+          <img
+            src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1920&q=80"
+            alt="Luxury home in Goa"
+            className="w-full h-full object-cover"
+          />
+        </video>
         <div className="absolute inset-0 bg-black/45" />
       </div>
 
